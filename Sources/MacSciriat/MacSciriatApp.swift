@@ -42,7 +42,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Necessario quando l'eseguibile è lanciato fuori da un bundle .app (swift run).
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
+        applyDevelopmentIcon()
         applyLaunchWindowSize()
+    }
+
+    /// Fuori dal bundle .app (swift run) macOS non trova l'icona: la carichiamo da Assets/ nel sorgente.
+    private func applyDevelopmentIcon() {
+        guard Bundle.main.bundleURL.pathExtension != "app" else { return }
+        let icon = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()            // Sources/MacSciriat
+            .deletingLastPathComponent()            // Sources
+            .deletingLastPathComponent()            // radice del progetto
+            .appendingPathComponent("Assets/AppIcon.icns")
+        if let image = NSImage(contentsOf: icon) {
+            NSApp.applicationIconImage = image
+        }
     }
 
     /// Dimensione della finestra da riga di comando, es. `--args -windowSize 1400x900` (utile per gli screenshot).
