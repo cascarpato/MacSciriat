@@ -2,6 +2,8 @@
 
 App nativa macOS (SwiftUI) per analizzare lo spazio su disco e liberarlo.
 
+![Esplora: treemap e tabella delle cartelle](docs/screenshots/esplora.png)
+
 ## Funzioni
 
 ### Analisi
@@ -22,6 +24,16 @@ App nativa macOS (SwiftUI) per analizzare lo spazio su disco e liberarlo.
 
 Ogni eliminazione chiede conferma. Dove possibile si usa **Sposta nel Cestino** (reversibile); i comandi definitivi (`docker rmi`, `ollama rm`, `brew cleanup`, snapshot…) lo dichiarano nella conferma. Le operazioni che richiedono privilegi mostrano il dialogo standard di macOS per la password.
 
+## Screenshot
+
+| Pulizia guidata | Docker |
+|---|---|
+| ![Pulizia guidata](docs/screenshots/pulizia.png) | ![Docker](docs/screenshots/docker.png) |
+| **Modelli LLM** | **Simulatori Xcode** |
+| ![Modelli LLM](docs/screenshots/llm.png) | ![Simulatori Xcode](docs/screenshots/simulatori.png) |
+| **File più grandi** | **Time Machine e backup** |
+| ![File più grandi](docs/screenshots/file-grandi.png) | ![Time Machine](docs/screenshots/time-machine.png) |
+
 ## Build
 ```sh
 swift build && swift run          # sviluppo
@@ -29,6 +41,13 @@ swift test                        # test
 ./build-app.sh                    # crea build/MacSciriat.app
 ```
 Requisiti: macOS 14+, Xcode / Swift 5.9+.
+
+Opzioni di avvio (utili per demo e screenshot):
+```sh
+open build/MacSciriat.app --args -section docker -windowSize 1400x960
+open build/MacSciriat.app --args -scanPath ~/Progetti
+```
+Sezioni: `browser`, `largeFiles`, `cleanup`, `docker`, `llm`, `simulators`, `timeMachine`.
 
 ## Permessi
 Per misurare tutte le cartelle concedi **Accesso completo al disco** a MacSciriat

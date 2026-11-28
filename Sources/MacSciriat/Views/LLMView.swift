@@ -69,7 +69,7 @@ struct LLMView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Spazio occupato dai modelli").font(.headline)
                         Text(formatBytes(llm.totalSize)).font(.title.bold().monospacedDigit())
-                        Text("\(llm.models.count) elementi in \(groups.count) strumenti")
+                        Text("\(llm.models.count) \(llm.models.count == 1 ? "elemento" : "elementi") in \(groups.count) \(groups.count == 1 ? "strumento" : "strumenti")")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -122,7 +122,8 @@ private struct LLMRow: View {
             }
             VStack(alignment: .trailing, spacing: 2) {
                 Text(formatBytes(model.size)).fontWeight(.semibold).monospacedDigit()
-                if model.reclaimable < model.size {
+                // Mostrato solo se la parte condivisa è rilevante (oltre l'1% e 1 MB).
+                if model.size - model.reclaimable > max(model.size / 100, 1_000_000) {
                     Text("\(formatBytes(model.reclaimable)) liberabili (resto condiviso)")
                         .font(.caption2).foregroundStyle(.secondary)
                 }

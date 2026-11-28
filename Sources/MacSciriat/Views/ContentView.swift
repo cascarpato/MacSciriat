@@ -1,12 +1,17 @@
 import SwiftUI
 
-enum SidebarItem: Hashable {
+enum SidebarItem: String, Hashable {
     case browser, largeFiles, cleanup, docker, llm, simulators, timeMachine
+
+    /// Sezione iniziale da riga di comando, es. `open MacSciriat.app --args -section docker`.
+    static var launchSelection: SidebarItem {
+        UserDefaults.standard.string(forKey: "section").flatMap(SidebarItem.init(rawValue:)) ?? .browser
+    }
 }
 
 struct ContentView: View {
     @EnvironmentObject private var model: AppModel
-    @State private var selection: SidebarItem? = .browser
+    @State private var selection: SidebarItem? = SidebarItem.launchSelection
 
     var body: some View {
         NavigationSplitView {
@@ -36,6 +41,13 @@ struct ContentView: View {
             case .llm: LLMView()
             case .simulators: SimulatorsView()
             case .timeMachine: TimeMachineView()
+            }
+        }
+        .onAppear {
+            // Scansione automatica da riga di comando: `--args -scanPath ~/Progetti`.
+            if model.root == nil, !model.isScanning,
+               let path = UserDefaults.standard.string(forKey: "scanPath") {
+                model.scan(URL(fileURLWithPath: (path as NSString).expandingTildeInPath, isDirectory: true))
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in

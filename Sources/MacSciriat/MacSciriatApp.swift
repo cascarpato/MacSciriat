@@ -24,6 +24,7 @@ struct MacSciriatApp: App {
                 .environmentObject(browsers)
                 .frame(minWidth: 960, minHeight: 600)
         }
+        .defaultSize(width: 1280, height: 820)
         .commands {
             CommandGroup(after: .newItem) {
                 Button("Analizza cartella…") { model.chooseFolderAndScan() }
@@ -41,6 +42,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Necessario quando l'eseguibile è lanciato fuori da un bundle .app (swift run).
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
+        applyLaunchWindowSize()
+    }
+
+    /// Dimensione della finestra da riga di comando, es. `--args -windowSize 1400x900` (utile per gli screenshot).
+    private func applyLaunchWindowSize() {
+        guard let value = UserDefaults.standard.string(forKey: "windowSize") else { return }
+        let parts = value.split(separator: "x").compactMap { Double($0) }
+        guard parts.count == 2 else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            guard let window = NSApp.windows.first(where: { $0.isVisible }) else { return }
+            var frame = window.frame
+            frame.origin.y += frame.height - parts[1]
+            frame.size = NSSize(width: parts[0], height: parts[1])
+            window.setFrame(frame, display: true)
+            window.center()
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
