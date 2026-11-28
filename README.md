@@ -11,8 +11,9 @@ App nativa per macOS, scritta in SwiftUI: veloce, leggera e senza dipendenze.
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Swift 5.9](https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-0A84FF)
+[![Licenza MIT](https://img.shields.io/badge/licenza-MIT-yellow)](LICENSE)
 
-[Funzioni](#-funzioni) · [Screenshot](#-screenshot) · [Installazione](#-installazione) · [Sicurezza](#%EF%B8%8F-sicurezza-prima-di-tutto) · [Permessi](#-permessi)
+[Funzioni](#-funzioni) · [Screenshot](#-screenshot) · [Installazione](#-installazione) · [Sicurezza](#%EF%B8%8F-sicurezza-prima-di-tutto) · [Permessi](#-permessi) · [Licenza](#-licenza)
 
 <br>
 
@@ -143,3 +144,7 @@ open build/MacSciriat.app --args -scanPath ~/Progetti
 Per misurare tutte le cartelle, concedi l'**Accesso completo al disco** a MacSciriat in
 *Impostazioni di Sistema → Privacy e sicurezza → Accesso completo al disco*.
 Senza questo permesso alcune cartelle (per esempio quella di Safari) restano illeggibili e sono segnate con un lucchetto 🔒.
+
+## 📄 Licenza
+
+Distribuito con licenza [MIT](LICENSE).
