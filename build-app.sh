@@ -4,11 +4,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP="build/MacSciriat.app"
-swift build -c release
+ARCHS=(--arch arm64 --arch x86_64)   # app universale: Apple Silicon e Intel
+swift build -c release "${ARCHS[@]}"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$(swift build -c release --show-bin-path)/MacSciriat" "$APP/Contents/MacOS/MacSciriat"
+cp "$(swift build -c release "${ARCHS[@]}" --show-bin-path)/MacSciriat" "$APP/Contents/MacOS/MacSciriat"
 cp Assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'

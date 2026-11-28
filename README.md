@@ -97,6 +97,17 @@ Snapshot APFS locali (eliminazione o `thinlocalsnapshots`), destinazioni e immag
 
 ## 🚀 Installazione
 
+### Scarica l'app
+
+1. Scarica `MacSciriat-…-universal.zip` dall'[ultima release](https://github.com/cascarpato/MacSciriat/releases/latest) (Apple Silicon e Intel, macOS 14+).
+2. Apri lo zip e trascina **MacSciriat** in *Applicazioni*.
+3. Al primo avvio fai **clic destro → Apri** e conferma. L'app non è firmata con un certificato Apple Developer, quindi macOS la blocca con un doppio clic normale. In alternativa:
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/MacSciriat.app
+   ```
+
+### Compila dai sorgenti
+
 Servono macOS 14 o successivo e Xcode (o gli strumenti Swift 5.9+).
 
 ```sh
