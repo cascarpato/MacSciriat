@@ -4,168 +4,170 @@
 
 # MacSciriat
 
-**Scopri cosa occupa il tuo Mac e libera spazio in sicurezza.**
+**Find out what's filling up your Mac and free space safely.**
 
-App nativa per macOS, scritta in SwiftUI: veloce, leggera e senza dipendenze.
-Disponibile in 🇮🇹 italiano e 🇬🇧 inglese.
+A native macOS app written in SwiftUI: fast, lightweight, no dependencies.
+Available in 🇬🇧 English and 🇮🇹 Italian.
+
+🇬🇧 English · **🇮🇹 [Leggi in italiano](README.it.md)**
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Swift 5.9](https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-0A84FF)
-[![Licenza MIT](https://img.shields.io/badge/licenza-MIT-yellow)](LICENSE)
+[![MIT License](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
-[Funzioni](#-funzioni) · [Screenshot](#-screenshot) · [Installazione](#-installazione) · [Sicurezza](#%EF%B8%8F-sicurezza-prima-di-tutto) · [Permessi](#-permessi) · [Licenza](#-licenza)
+[Features](#-features) · [Screenshots](#-screenshots) · [Installation](#-installation) · [Safety](#%EF%B8%8F-safety-first) · [Permissions](#-permissions) · [License](#-license)
 
 <br>
 
-<img src="docs/screenshots/esplora.png" alt="Esplora: treemap e tabella delle cartelle" width="900">
+<img src="docs/screenshots/en/explore.png" alt="Explore: treemap and folder table" width="900">
 
 </div>
 
 ---
 
-## ✨ Funzioni
+## ✨ Features
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🗺️ Esplora
-Scansiona la Home, l'intero disco o una cartella a scelta. Treemap e tabella ordinata per dimensione, con navigazione a breadcrumb (doppio clic per entrare).
+### 🗺️ Explore
+Scan your Home folder, the whole disk or any folder. A treemap and a table sorted by size, with breadcrumb navigation (double-click to open a folder).
 
-- **In tempo reale** con FSEvents: l'albero si aggiorna da solo quando i file cambiano fuori dall'app.
-- **Hardlink contati una volta sola** (Safari, uv, pnpm…), per dimensioni realistiche.
+- **Live updates** via FSEvents: the tree updates by itself when files change outside the app.
+- **Hard links counted once** (Safari, uv, pnpm…), so sizes are realistic.
 
 </td>
 <td width="50%" valign="top">
 
-### 📦 File più grandi
-Tutti i file da 50 MB in su trovati nella scansione, sempre allineati con il disco: quelli eliminati spariscono subito dall'elenco.
+### 📦 Largest Files
+Every file of 50 MB or more found by the scan, always in sync with the disk: deleted files disappear from the list right away.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### 🧹 Pulizia guidata
-- Cestino, cache delle app, log, DerivedData, Archives e DeviceSupport di Xcode, Download (da rivedere a mano).
-- **Cache dei browser**: Chrome, Brave, Edge, Arc, Vivaldi, Opera, Firefox, Zen, Safari… Solo dati rigenerabili: cookie, cronologia, password ed estensioni restano dove sono.
-- **Cache per sviluppatori**: uv, pip, Poetry, conda, npm, pnpm, Yarn, Bun, Deno, Playwright, Cargo, Go, Gradle, Maven, pub, CocoaPods, SwiftPM, NuGet, Composer, Homebrew e tutto `~/.cache`.
+### 🧹 Guided Cleanup
+- Trash, app caches, logs, Xcode DerivedData, Archives and DeviceSupport, Downloads (to review by hand).
+- **Browser caches**: Chrome, Brave, Edge, Arc, Vivaldi, Opera, Firefox, Zen, Safari… Only regenerable data: cookies, history, passwords and extensions stay where they are.
+- **Developer caches**: uv, pip, Poetry, conda, npm, pnpm, Yarn, Bun, Deno, Playwright, Cargo, Go, Gradle, Maven, pub, CocoaPods, SwiftPM, NuGet, Composer, Homebrew and everything in `~/.cache`.
 
 </td>
 <td valign="top">
 
 ### 🐳 Docker
-Spazio occupato da immagini, container, volumi e build cache. Elimina le immagini non usate o lancia `docker … prune` mirati.
+Space used by images, containers, volumes and build cache. Delete unused images or run targeted `docker … prune` commands.
 
-### 🤖 Modelli LLM
-Ollama (spazio reale con i layer condivisi e i blob orfani), Hugging Face, LM Studio, GPT4All, Jan, Docker Model Runner, cache di whisper, llama.cpp, torch e MLX, file `.gguf` e `.safetensors` sparsi.
+### 🤖 LLM Models
+Ollama (real disk usage with shared layers and orphaned blobs), Hugging Face, LM Studio, GPT4All, Jan, Docker Model Runner, whisper, llama.cpp, torch and MLX caches, and stray `.gguf` and `.safetensors` files.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### 📱 Simulatori Xcode
-Runtime installati (`simctl runtime delete`), dispositivi simulati da inizializzare o eliminare, simulatori non più disponibili.
+### 📱 Xcode Simulators
+Installed runtimes (`simctl runtime delete`), simulated devices to erase or delete, and simulators that are no longer available.
 
 </td>
 <td valign="top">
 
-### ⏳ Time Machine e backup
-Snapshot APFS locali (eliminazione o `thinlocalsnapshots`), destinazioni e immagini di backup, backup di iPhone e iPad, spazio che macOS può liberare da solo.
+### ⏳ Time Machine & Backups
+Local APFS snapshots (delete them or run `thinlocalsnapshots`), backup destinations and images, iPhone and iPad backups, and the space macOS can free on its own.
 
 </td>
 </tr>
 </table>
 
-## 📸 Screenshot
+## 📸 Screenshots
 
 <table>
 <tr>
-<td align="center"><img src="docs/screenshots/pulizia.png" alt="Pulizia guidata"><br><sub><b>Pulizia guidata</b></sub></td>
-<td align="center"><img src="docs/screenshots/docker.png" alt="Docker"><br><sub><b>Docker</b></sub></td>
+<td align="center"><img src="docs/screenshots/en/cleanup.png" alt="Guided Cleanup"><br><sub><b>Guided Cleanup</b></sub></td>
+<td align="center"><img src="docs/screenshots/en/docker.png" alt="Docker"><br><sub><b>Docker</b></sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/llm.png" alt="Modelli LLM"><br><sub><b>Modelli LLM</b></sub></td>
-<td align="center"><img src="docs/screenshots/simulatori.png" alt="Simulatori Xcode"><br><sub><b>Simulatori Xcode</b></sub></td>
+<td align="center"><img src="docs/screenshots/en/llm.png" alt="LLM Models"><br><sub><b>LLM Models</b></sub></td>
+<td align="center"><img src="docs/screenshots/en/simulators.png" alt="Xcode Simulators"><br><sub><b>Xcode Simulators</b></sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/screenshots/file-grandi.png" alt="File più grandi"><br><sub><b>File più grandi</b></sub></td>
-<td align="center"><img src="docs/screenshots/time-machine.png" alt="Time Machine e backup"><br><sub><b>Time Machine e backup</b></sub></td>
+<td align="center"><img src="docs/screenshots/en/largest-files.png" alt="Largest Files"><br><sub><b>Largest Files</b></sub></td>
+<td align="center"><img src="docs/screenshots/en/time-machine.png" alt="Time Machine & Backups"><br><sub><b>Time Machine & Backups</b></sub></td>
 </tr>
 </table>
 
-## 🚀 Installazione
+## 🚀 Installation
 
-### Scarica l'app
+### Download the app
 
-1. Scarica `MacSciriat-…-universal.zip` dall'[ultima release](https://github.com/cascarpato/MacSciriat/releases/latest) (Apple Silicon e Intel, macOS 14+).
-2. Apri lo zip e trascina **MacSciriat** in *Applicazioni*.
-3. Al primo avvio fai **clic destro → Apri** e conferma. L'app non è firmata con un certificato Apple Developer, quindi macOS la blocca con un doppio clic normale. In alternativa:
+1. Download `MacSciriat-…-universal.zip` from the [latest release](https://github.com/cascarpato/MacSciriat/releases/latest) (Apple Silicon and Intel, macOS 14+).
+2. Open the zip and drag **MacSciriat** to *Applications*.
+3. The first time, **right-click → Open** and confirm. The app is not signed with an Apple Developer certificate, so macOS blocks a normal double-click. Alternatively:
    ```sh
    xattr -dr com.apple.quarantine /Applications/MacSciriat.app
    ```
 
-### Compila dai sorgenti
+### Build from source
 
-Servono macOS 14 o successivo e Xcode (o gli strumenti Swift 5.9+).
+You need macOS 14 or later and Xcode (or the Swift 5.9+ toolchain).
 
 ```sh
 git clone https://github.com/cascarpato/MacSciriat.git
 cd MacSciriat
-./build-app.sh                 # crea build/MacSciriat.app
+./build-app.sh                 # creates build/MacSciriat.app
 open build/MacSciriat.app
 ```
 
-Per lo sviluppo:
+For development:
 
 ```sh
-swift build && swift run       # avvia l'app
-swift test                     # esegue i test
-./scripts/check-localization.sh  # verifica che ogni testo abbia la traduzione inglese
+swift build && swift run         # run the app
+swift test                       # run the tests
+./scripts/check-localization.sh  # check that every string has an English translation
 ```
 
 <details>
-<summary><b>Opzioni di avvio</b> (utili per demo e screenshot)</summary>
+<summary><b>Launch options</b> (handy for demos and screenshots)</summary>
 
 <br>
 
 ```sh
 open build/MacSciriat.app --args -section docker -windowSize 1400x960
-open build/MacSciriat.app --args -scanPath ~/Progetti
+open build/MacSciriat.app --args -scanPath ~/Projects
 ```
 
-| Opzione | Effetto |
+| Option | Effect |
 |---|---|
-| `-section <nome>` | Apre direttamente una sezione: `browser`, `largeFiles`, `cleanup`, `docker`, `llm`, `simulators`, `timeMachine` |
-| `-scanPath <cartella>` | Avvia subito la scansione della cartella indicata |
-| `-windowSize <L>x<A>` | Imposta la dimensione della finestra |
+| `-section <name>` | Opens a section directly: `browser`, `largeFiles`, `cleanup`, `docker`, `llm`, `simulators`, `timeMachine` |
+| `-scanPath <folder>` | Starts scanning the given folder right away |
+| `-windowSize <W>x<H>` | Sets the window size |
 
 </details>
 
-## 🌍 Lingue
+## 🌍 Languages
 
-L'app usa la lingua del sistema: italiano oppure inglese. Per sceglierne una solo per MacSciriat apri
-*Impostazioni di Sistema → Generali → Lingua e Zona → Applicazioni*.
+The app follows the system language: English or Italian. To pick a language just for MacSciriat, open
+*System Settings → General → Language & Region → Applications*.
 
-I testi sono scritti in italiano nel codice; la traduzione inglese è in `Resources/en.lproj/Localizable.strings`.
-Le traduzioni vengono incluse da `./build-app.sh`: con `swift run` l'app è sempre in italiano.
+Strings are written in Italian in the source code; the English translation lives in `Resources/en.lproj/Localizable.strings`.
+Translations are bundled by `./build-app.sh`: with `swift run` the app is always in Italian.
 
-## 🛡️ Sicurezza prima di tutto
+## 🛡️ Safety first
 
-- **Ogni eliminazione chiede conferma** e spiega cosa verrà toccato.
-- Dove possibile i file vanno **nel Cestino**, quindi puoi recuperarli.
-- I comandi definitivi (`docker rmi`, `ollama rm`, `brew cleanup`, eliminazione degli snapshot…) **lo dichiarano nella conferma**.
-- Le cache dei browser si puliscono **solo a browser chiuso**; l'app può chiuderlo per te in modo normale, salvando schede e sessione.
-- Le operazioni che richiedono privilegi usano il **dialogo standard di macOS** per la password.
+- **Every deletion asks for confirmation** and explains what will be affected.
+- Whenever possible, files go **to the Trash**, so you can get them back.
+- Permanent commands (`docker rmi`, `ollama rm`, `brew cleanup`, snapshot deletion…) **say so in the confirmation**.
+- Browser caches are cleaned **only while the browser is closed**; the app can quit it for you normally, saving tabs and session.
+- Operations that need privileges use the **standard macOS password dialog**.
 
-## 🔐 Permessi
+## 🔐 Permissions
 
-Per misurare tutte le cartelle, concedi l'**Accesso completo al disco** a MacSciriat in
-*Impostazioni di Sistema → Privacy e sicurezza → Accesso completo al disco*.
-Senza questo permesso alcune cartelle (per esempio quella di Safari) restano illeggibili e sono segnate con un lucchetto 🔒.
+To measure every folder, grant MacSciriat **Full Disk Access** in
+*System Settings → Privacy & Security → Full Disk Access*.
+Without it, some folders (Safari's, for example) can't be read and are marked with a lock 🔒.
 
-## 📄 Licenza
+## 📄 License
 
-Distribuito con licenza [MIT](LICENSE).
+Released under the [MIT](LICENSE) license.
