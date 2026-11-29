@@ -14,7 +14,7 @@ Disponibile in 🇮🇹 italiano e 🇬🇧 inglese.
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-0A84FF)
 [![Licenza MIT](https://img.shields.io/badge/licenza-MIT-yellow)](LICENSE)
 
-[Funzioni](#-funzioni) · [Screenshot](#-screenshot) · [Installazione](#-installazione) · [Sicurezza](#%EF%B8%8F-sicurezza-prima-di-tutto) · [Permessi](#-permessi) · [Distribuzione](#-distribuzione) · [Licenza](#-licenza)
+[Funzioni](#-funzioni) · [Screenshot](#-screenshot) · [Installazione](#-installazione) · [Sicurezza](#%EF%B8%8F-sicurezza-prima-di-tutto) · [Permessi](#-permessi) · [Licenza](#-licenza)
 
 <br>
 
@@ -165,54 +165,6 @@ Le traduzioni vengono incluse da `./build-app.sh`: con `swift run` l'app è semp
 Per misurare tutte le cartelle, concedi l'**Accesso completo al disco** a MacSciriat in
 *Impostazioni di Sistema → Privacy e sicurezza → Accesso completo al disco*.
 Senza questo permesso alcune cartelle (per esempio quella di Safari) restano illeggibili e sono segnate con un lucchetto 🔒.
-
-## 📦 Distribuzione
-
-Oggi MacSciriat viene distribuita come zip nelle [release di GitHub](https://github.com/cascarpato/MacSciriat/releases), con una firma *ad-hoc*: funziona, ma al primo avvio macOS chiede di aprirla con **clic destro → Apri**.
-
-Ci sono due strade per una distribuzione «ufficiale». Entrambe richiedono l'iscrizione all'[Apple Developer Program](https://developer.apple.com/programs/) (99 € l'anno).
-
-### ✅ Consigliata: Developer ID e notarizzazione
-
-L'app resta distribuita fuori dall'App Store, ma è firmata con un certificato Apple e verificata da Apple (notarizzata).
-
-**Vantaggi**
-- **Nessun avviso di macOS**: si apre con un doppio clic, senza «clic destro → Apri» né comandi da Terminale.
-- **Tutte le funzioni restano**: Docker, Simulatori Xcode, Ollama, snapshot di Time Machine, `brew cleanup`, svuotamento del Cestino, analisi dell'intero disco.
-- **Più fiducia**: Apple controlla l'app per software dannoso e la può revocare se compromessa, quindi chi la scarica sa che non è stata manomessa.
-- **Nessuna revisione da superare**: ogni aggiornamento si pubblica subito, senza attendere Apple.
-- **Distribuzione libera**: release di GitHub, il proprio sito e anche Homebrew (`brew install --cask macsciriat`).
-- **Poche modifiche**: basta firmare con il certificato, attivare l'*hardened runtime* e inviare lo zip al servizio di notarizzazione; si può fare tutto con un solo script.
-- **È la scelta di molte app simili**: CleanMyMac, per esempio, vende la versione completa dal proprio sito e ne tiene una ridotta sull'App Store.
-
-### 🏪 Mac App Store
-
-L'App Store obbliga ogni app Mac a girare nell'**App Sandbox**, isolata dal resto del sistema. Per MacSciriat significherebbe una versione ridotta.
-
-**Vantaggi**
-- **Visibilità**: l'app si trova cercando nell'App Store.
-- **Installazione e aggiornamenti automatici**, gestiti da macOS.
-- **Pagamenti gestiti da Apple**, se un giorno l'app diventasse a pagamento.
-- **Massima fiducia** per chi installa solo dall'App Store.
-
-**Limiti imposti dalla sandbox**
-
-| Funzione | Nell'App Store |
-|---|---|
-| Esplora e File più grandi | ✅ Sì, scegliendo la cartella o il disco dalla finestra di selezione (come fa DaisyDisk) |
-| Spostare file nel Cestino | ✅ Sì, nelle cartelle scelte dall'utente |
-| Cache di app, browser e strumenti di sviluppo | ⚠️ Solo cartella per cartella, scelta dall'utente; le app di «pulizia» vengono esaminate con attenzione da Apple |
-| Svuotare il Cestino | ❌ No, serve il controllo del Finder |
-| Docker, Simulatori Xcode, Ollama, `brew`, `go clean` | ❌ No, non si possono avviare programmi esterni |
-| Snapshot di Time Machine | ❌ No, servono `tmutil` e la password di amministratore |
-
-Servirebbero inoltre un progetto Xcode con l'icona in un catalogo di risorse, la scheda su App Store Connect (descrizione, screenshot, informativa sulla privacy pubblicata online, scheda «Privacy») e il superamento della revisione di Apple.
-
-### 🗺️ Piano
-
-1. **Developer ID e notarizzazione** per la versione completa, pubblicata nelle release di GitHub.
-2. **Cask Homebrew** per installarla con `brew install --cask macsciriat`.
-3. **Eventuale versione «lite» per l'App Store**, solo con Esplora e File più grandi, compilata dallo stesso codice.
 
 ## 📄 Licenza
 
