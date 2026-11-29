@@ -261,7 +261,7 @@ struct VolumeInfo {
             return nil
         }
         return VolumeInfo(
-            name: v.volumeName ?? "Disco",
+            name: v.volumeName ?? L("Disco"),
             total: Int64(total),
             available: v.volumeAvailableCapacityForImportantUsage ?? 0
         )

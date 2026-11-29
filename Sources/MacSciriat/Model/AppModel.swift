@@ -106,8 +106,8 @@ final class AppModel: ObservableObject {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = false
-        panel.prompt = "Analizza"
-        panel.message = "Scegli la cartella o il disco da analizzare"
+        panel.prompt = L("Analizza")
+        panel.message = L("Scegli la cartella o il disco da analizzare")
         if panel.runModal() == .OK, let url = panel.url {
             scan(url)
         }
@@ -200,7 +200,7 @@ final class AppModel: ObservableObject {
             }
         }
         if !failures.isEmpty {
-            errorMessage = "Alcuni elementi non sono stati spostati nel Cestino:\n" + failures.joined(separator: "\n")
+            errorMessage = L("Alcuni elementi non sono stati spostati nel Cestino:\n") + failures.joined(separator: "\n")
         }
         revision += 1
         refreshVolume()

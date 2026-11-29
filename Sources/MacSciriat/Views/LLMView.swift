@@ -69,7 +69,7 @@ struct LLMView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Spazio occupato dai modelli").font(.headline)
                         Text(formatBytes(llm.totalSize)).font(.title.bold().monospacedDigit())
-                        Text("\(llm.models.count) \(llm.models.count == 1 ? "elemento" : "elementi") in \(groups.count) \(groups.count == 1 ? "strumento" : "strumenti")")
+                        Text("\(llm.models.count == 1 ? L("1 elemento") : L("\(llm.models.count) elementi")) in \(groups.count == 1 ? L("1 strumento") : L("\(groups.count) strumenti"))")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -85,7 +85,7 @@ struct LLMView: View {
                     }
                 } header: {
                     HStack {
-                        Label(group.source.rawValue, systemImage: group.source.icon)
+                        Label(group.source.title, systemImage: group.source.icon)
                         Spacer()
                         Text(formatBytes(group.models.reduce(0) { $0 + $1.size })).monospacedDigit()
                     }

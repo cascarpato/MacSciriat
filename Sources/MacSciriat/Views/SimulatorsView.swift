@@ -96,7 +96,7 @@ struct SimulatorsView: View {
                         }
                         Text(formatBytes(r.sizeBytes)).fontWeight(.semibold).monospacedDigit()
                             .frame(width: 90, alignment: .trailing)
-                        Button("Elimina", role: .destructive) { pending = .runtime(r) }
+                        Button(L("Elimina"), role: .destructive) { pending = .runtime(r) }
                             .disabled(!r.deletable || sims.busy)
                             .frame(width: 80)
                     }
@@ -116,8 +116,8 @@ struct SimulatorsView: View {
                             .frame(width: 24).foregroundStyle(d.isAvailable ? Color.accentColor : .secondary)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(d.name).font(.body.bold())
-                            Text(d.isAvailable ? "\(d.runtimeLabel) · \(d.isBooted ? "acceso" : "spento")"
-                                               : "Non disponibile: \(d.availabilityError ?? "runtime mancante")")
+                            Text(d.isAvailable ? "\(d.runtimeLabel) · \(d.isBooted ? L("acceso") : L("spento"))"
+                                               : "Non disponibile: \(d.availabilityError ?? L("runtime mancante"))")
                                 .font(.caption).foregroundStyle(d.isAvailable ? Color.secondary : .orange)
                                 .lineLimit(1).truncationMode(.tail)
                         }
@@ -152,31 +152,31 @@ struct SimulatorsView: View {
 
     private var dialogTitle: String {
         switch pending {
-        case .runtime(let r): "Eliminare il runtime \(r.title) (\(formatBytes(r.sizeBytes)))?"
-        case .device(let d): "Eliminare il simulatore «\(d.name)» (\(d.runtimeLabel))?"
-        case .erase(let d): "Inizializzare il simulatore «\(d.name)»?"
+        case .runtime(let r): L("Eliminare il runtime \(r.title) (\(formatBytes(r.sizeBytes)))?")
+        case .device(let d): L("Eliminare il simulatore «\(d.name)» (\(d.runtimeLabel))?")
+        case .erase(let d): L("Inizializzare il simulatore «\(d.name)»?")
         case .unavailable:
-            "Eliminare \(sims.unavailableDevices.count) simulatori non disponibili (\(formatBytes(sims.unavailableDevices.reduce(0) { $0 + $1.dataSize })))?"
+            L("Eliminare \(sims.unavailableDevices.count) simulatori non disponibili (\(formatBytes(sims.unavailableDevices.reduce(0) { $0 + $1.dataSize })))?")
         case nil: ""
         }
     }
 
     private func confirmLabel(_ action: PendingAction) -> String {
-        if case .erase = action { return "Inizializza" }
-        return "Elimina"
+        if case .erase = action { return L("Inizializza") }
+        return L("Elimina")
     }
 
     private var dialogMessage: String {
         switch pending {
         case .runtime(let r):
             let n = sims.devices(for: r).count
-            return "I \(n) simulatori che lo usano resteranno elencati come «non disponibili» finché non reinstalli il runtime da Xcode."
+            return L("I \(n) simulatori che lo usano resteranno elencati come «non disponibili» finché non reinstalli il runtime da Xcode.")
         case .device:
-            return "App e dati installati in questo simulatore verranno eliminati definitivamente. Xcode può ricrearlo quando serve."
+            return L("App e dati installati in questo simulatore verranno eliminati definitivamente. Xcode può ricrearlo quando serve.")
         case .erase:
-            return "Il simulatore resta, ma tornerà come appena creato: app, dati e impostazioni verranno cancellati."
+            return L("Il simulatore resta, ma tornerà come appena creato: app, dati e impostazioni verranno cancellati.")
         case .unavailable:
-            return "Sono simulatori il cui runtime non è più installato: non possono essere avviati."
+            return L("Sono simulatori il cui runtime non è più installato: non possono essere avviati.")
         case nil:
             return ""
         }

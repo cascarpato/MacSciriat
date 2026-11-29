@@ -196,7 +196,7 @@ final class BrowserCachesModel: ObservableObject {
     func clean(_ b: BrowserCache, onDone: @escaping @MainActor @Sendable () -> Void) {
         updateRunning()
         guard !isRunning(b) else {
-            message = "Chiudi \(b.name) prima di pulirne la cache."
+            message = L("Chiudi \(b.name) prima di pulirne la cache.")
             return
         }
         busy.insert(b.id)
@@ -209,8 +209,8 @@ final class BrowserCachesModel: ObservableObject {
     private func finishClean(_ b: BrowserCache, failures: Int, onDone: @MainActor @Sendable () -> Void) {
         busy.remove(b.id)
         message = failures == 0
-            ? "Cache di \(b.name) spostata nel Cestino. Svuota il Cestino per liberare lo spazio."
-            : "Cache di \(b.name): \(failures) cartelle non spostate (protette o in uso)."
+            ? L("Cache di \(b.name) spostata nel Cestino. Svuota il Cestino per liberare lo spazio.")
+            : L("Cache di \(b.name): \(failures) cartelle non spostate (protette o in uso).")
         refresh()
         onDone()
     }

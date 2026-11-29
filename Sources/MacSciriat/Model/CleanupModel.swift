@@ -35,29 +35,29 @@ struct CleanupCategory: Identifiable, Sendable {
 
     static var general: [CleanupCategory] {
         [
-            .init(id: "trash", title: "Cestino",
-                  detail: "Gli elementi nel Cestino occupano ancora spazio finché non lo svuoti.",
+            .init(id: "trash", title: L("Cestino"),
+                  detail: L("Gli elementi nel Cestino occupano ancora spazio finché non lo svuoti."),
                   icon: "trash", url: p(".Trash"), action: .emptyTrash),
-            .init(id: "caches", title: "Cache delle app",
-                  detail: "File temporanei ricreati automaticamente dalle app quando servono (include varie cache sotto elencate).",
+            .init(id: "caches", title: L("Cache delle app"),
+                  detail: L("File temporanei ricreati automaticamente dalle app quando servono (include varie cache sotto elencate)."),
                   icon: "archivebox", url: p("Library/Caches"), action: .trashContents),
-            .init(id: "logs", title: "Log utente",
-                  detail: "Registri diagnostici delle applicazioni.",
+            .init(id: "logs", title: L("Log utente"),
+                  detail: L("Registri diagnostici delle applicazioni."),
                   icon: "doc.text", url: p("Library/Logs"), action: .trashContents),
-            .init(id: "derived", title: "Xcode DerivedData",
-                  detail: "Build intermedie di Xcode, rigenerate alla prossima compilazione.",
+            .init(id: "derived", title: L("Xcode DerivedData"),
+                  detail: L("Build intermedie di Xcode, rigenerate alla prossima compilazione."),
                   icon: "hammer", url: p("Library/Developer/Xcode/DerivedData"), action: .trashContents),
-            .init(id: "archives", title: "Xcode Archives",
-                  detail: "Archivi delle build distribuite. Conservali se ti servono i dSYM.",
+            .init(id: "archives", title: L("Xcode Archives"),
+                  detail: L("Archivi delle build distribuite. Conservali se ti servono i dSYM."),
                   icon: "shippingbox", url: p("Library/Developer/Xcode/Archives"), action: .trashContents),
-            .init(id: "devicesupport", title: "iOS DeviceSupport",
-                  detail: "Simboli di debug per i dispositivi collegati in passato.",
+            .init(id: "devicesupport", title: L("iOS DeviceSupport"),
+                  detail: L("Simboli di debug per i dispositivi collegati in passato."),
                   icon: "iphone", url: p("Library/Developer/Xcode/iOS DeviceSupport"), action: .trashContents),
-            .init(id: "simcaches", title: "Cache Simulatori",
-                  detail: "Cache di CoreSimulator.",
+            .init(id: "simcaches", title: L("Cache Simulatori"),
+                  detail: L("Cache di CoreSimulator."),
                   icon: "ipad.and.iphone", url: p("Library/Developer/CoreSimulator/Caches"), action: .trashContents),
-            .init(id: "downloads", title: "Download",
-                  detail: "Spesso contiene installer e file dimenticati. Da rivedere a mano.",
+            .init(id: "downloads", title: L("Download"),
+                  detail: L("Spesso contiene installer e file dimenticati. Da rivedere a mano."),
                   icon: "arrow.down.circle", url: p("Downloads"), action: .review),
         ]
     }
@@ -75,9 +75,9 @@ struct CleanupCategory: Identifiable, Sendable {
         func envURL(_ key: String) -> URL? {
             env[key].flatMap { $0.isEmpty ? nil : URL(fileURLWithPath: $0, isDirectory: true) }
         }
-        func dev(_ id: String, _ title: String, _ detail: String, _ url: URL,
+        func dev(_ id: String, _ title: String.LocalizationValue, _ detail: String.LocalizationValue, _ url: URL,
                  icon: String = "hammer.circle", command: [String]? = nil) -> CleanupCategory {
-            CleanupCategory(id: id, title: title, detail: detail, icon: icon, url: url,
+            CleanupCategory(id: id, title: String(localized: title), detail: String(localized: detail), icon: icon, url: url,
                             action: .trashContents, group: .developer, command: command)
         }
         let xdg = xdgCache
@@ -234,13 +234,13 @@ final class CleanupModel: ObservableObject {
         switch outcome {
         case .trashed(let failures):
             message = failures == 0
-                ? "«\(category.title)» spostato nel Cestino. Svuota il Cestino per liberare lo spazio."
-                : "«\(category.title)»: \(failures) elementi non spostati (probabilmente in uso o protetti)."
+                ? L("«\(category.title)» spostato nel Cestino. Svuota il Cestino per liberare lo spazio.")
+                : L("«\(category.title)»: \(failures) elementi non spostati (probabilmente in uso o protetti).")
         case .command(let name, let status, let output):
             let tail = output.split(separator: "\n").suffix(5).joined(separator: "\n")
             message = status == 0
-                ? "«\(category.title)»: eseguito «\(name)», spazio liberato definitivamente." + (tail.isEmpty ? "" : "\n\n\(tail)")
-                : "«\(name)» non riuscito:\n\(tail)"
+                ? L("«\(category.title)»: eseguito «\(name)», spazio liberato definitivamente.") + (tail.isEmpty ? "" : "\n\n\(tail)")
+                : L("«\(name)» non riuscito:\n\(tail)")
         }
         refresh(category)
         if let trash = categories.first(where: { $0.action == .emptyTrash }) {
@@ -266,10 +266,10 @@ final class CleanupModel: ObservableObject {
         var error: NSDictionary?
         script?.executeAndReturnError(&error)
         if let error {
-            let msg = error[NSAppleScript.errorMessage] as? String ?? "errore sconosciuto"
-            message = "Impossibile svuotare il Cestino: \(msg)"
+            let msg = error[NSAppleScript.errorMessage] as? String ?? L("errore sconosciuto")
+            message = L("Impossibile svuotare il Cestino: \(msg)")
         } else {
-            message = "Cestino svuotato."
+            message = L("Cestino svuotato.")
         }
     }
 }

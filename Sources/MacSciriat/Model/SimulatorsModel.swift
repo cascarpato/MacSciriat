@@ -25,7 +25,7 @@ struct SimRuntime: Identifiable, Sendable {
         if p.contains("appletv") { return "tvOS" }
         if p.contains("xr") || p.contains("vision") { return "visionOS" }
         // Ripiego: "com.apple.CoreSimulator.SimRuntime.iOS-18-3" → "iOS"
-        return runtimeIdentifier.split(separator: ".").last?.split(separator: "-").first.map(String.init) ?? "Simulatore"
+        return runtimeIdentifier.split(separator: ".").last?.split(separator: "-").first.map(String.init) ?? L("Simulatore")
     }
 }
 
@@ -149,26 +149,26 @@ final class SimulatorsModel: ObservableObject {
     // MARK: - Azioni
 
     func delete(_ runtime: SimRuntime) {
-        perform("Eliminazione del runtime \(runtime.title)") {
+        perform(L("Eliminazione del runtime \(runtime.title)")) {
             Shell.run("/usr/bin/xcrun", ["simctl", "runtime", "delete", runtime.identifier])
         }
     }
 
     func delete(_ device: SimDevice) {
-        perform("Eliminazione del simulatore «\(device.name)»") {
+        perform(L("Eliminazione del simulatore «\(device.name)»")) {
             Shell.run("/usr/bin/xcrun", ["simctl", "delete", device.udid])
         }
     }
 
     /// Riporta il simulatore allo stato iniziale: rimuove app e dati, mantiene il dispositivo.
     func erase(_ device: SimDevice) {
-        perform("Inizializzazione di «\(device.name)»") {
+        perform(L("Inizializzazione di «\(device.name)»")) {
             Shell.run("/usr/bin/xcrun", ["simctl", "erase", device.udid])
         }
     }
 
     func deleteUnavailable() {
-        perform("Eliminazione dei simulatori non disponibili") {
+        perform(L("Eliminazione dei simulatori non disponibili")) {
             Shell.run("/usr/bin/xcrun", ["simctl", "delete", "unavailable"])
         }
     }
@@ -185,7 +185,7 @@ final class SimulatorsModel: ObservableObject {
         busy = false
         // simctl scrive avvisi di servizio su stderr: si mostrano solo in caso di errore.
         let output = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
-        message = result.status == 0 ? "\(title): completata." : "\(title) non riuscita:\n\(output)"
+        message = result.status == 0 ? L("\(title): completata.") : L("\(title) non riuscita:\n\(output)")
         refresh()
     }
 }

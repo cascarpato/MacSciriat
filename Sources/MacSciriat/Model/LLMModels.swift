@@ -13,6 +13,15 @@ struct LLMModel: Identifiable, Sendable {
         case caches = "Cache di altri strumenti"
         case other = "Altri file di modelli"
 
+        /// Nome mostrato nell'interfaccia (i nomi dei prodotti restano invariati).
+        var title: String {
+            switch self {
+            case .caches: L("Cache di altri strumenti")
+            case .other: L("Altri file di modelli")
+            default: rawValue
+            }
+        }
+
         var icon: String {
             switch self {
             case .ollama: "brain"
@@ -171,8 +180,8 @@ enum LLMScanner {
         let orphanSize = orphans.reduce(Int64(0)) { $0 + allocatedSize($1) }
         if orphanSize > 0 {
             result.append(LLMModel(
-                id: "ollama-orphans:" + root.path, source: .ollama, name: "Dati orfani",
-                detail: "\(orphans.count) blob non usati da nessun modello (download interrotti o modelli rimossi)",
+                id: "ollama-orphans:" + root.path, source: .ollama, name: L("Dati orfani"),
+                detail: L("\(orphans.count) blob non usati da nessun modello (download interrotti o modelli rimossi)"),
                 size: orphanSize, reclaimable: orphanSize, modified: nil,
                 location: blobsDir, removal: .orphanBlobs(orphans)))
         }
@@ -206,7 +215,7 @@ enum LLMScanner {
                     .compactMap { $0?.isEmpty == false ? $0 : nil }
             }
         }
-        return parts.isEmpty ? "modello Ollama" : parts.joined(separator: " · ")
+        return parts.isEmpty ? L("modello Ollama") : parts.joined(separator: " · ")
     }
 
     // MARK: - Altri strumenti
@@ -255,7 +264,7 @@ enum LLMScanner {
         return items.compactMap { dir in
             let raw = dir.lastPathComponent
             let kind: String
-            if raw.hasPrefix("models--") { kind = "modello" }
+            if raw.hasPrefix("models--") { kind = L("modello") }
             else if raw.hasPrefix("datasets--") { kind = "dataset" }
             else if raw.hasPrefix("spaces--") { kind = "space" }
             else { return nil }
@@ -300,8 +309,8 @@ enum LLMScanner {
     /// Docker Model Runner: va gestito con `docker model rm`, qui mostriamo solo l'ingombro.
     static func scanDockerModels() -> [LLMModel] {
         guard let size = DiskScanner.directorySize(dockerModelsRoot), size > 1_000_000 else { return [] }
-        return [LLMModel(id: "docker-models", source: .dockerModels, name: "Modelli Docker Model Runner",
-                         detail: "Gestiscili con «docker model ls» e «docker model rm»",
+        return [LLMModel(id: "docker-models", source: .dockerModels, name: L("Modelli Docker Model Runner"),
+                         detail: L("Gestiscili con «docker model ls» e «docker model rm»"),
                          size: size, reclaimable: size, modified: modificationDate(dockerModelsRoot),
                          location: dockerModelsRoot, removal: .none)]
     }
@@ -381,10 +390,10 @@ final class LLMModelsModel: ObservableObject {
                                onDone: @MainActor @Sendable () -> Void) {
         removing.remove(id)
         if let error {
-            message = "Impossibile eliminare «\(name)»:\n\(error)"
+            message = L("Impossibile eliminare «\(name)»:\n\(error)")
         } else {
             models.removeAll { $0.id == id }
-            message = "«\(name)» eliminato · \(formatBytes(freed)) recuperati."
+            message = L("«\(name)» eliminato · \(formatBytes(freed)) recuperati.")
         }
         onDone()
     }
@@ -394,20 +403,20 @@ final class LLMModelsModel: ObservableObject {
         let fm = FileManager.default
         switch removal {
         case .none:
-            return "Questo elemento va gestito dallo strumento che lo ha scaricato."
+            return L("Questo elemento va gestito dallo strumento che lo ha scaricato.")
         case .trash(let url):
             do { try fm.trashItem(at: url, resultingItemURL: nil); return nil }
             catch { return error.localizedDescription }
         case .orphanBlobs(let urls):
             let failed = urls.filter { (try? fm.trashItem(at: $0, resultingItemURL: nil)) == nil }
-            return failed.isEmpty ? nil : "\(failed.count) blob non spostati nel Cestino."
+            return failed.isEmpty ? nil : L("\(failed.count) blob non spostati nel Cestino.")
         case .ollama(let name):
-            guard let ollama = LLMScanner.ollamaPath else { return "Comando ollama non trovato." }
+            guard let ollama = LLMScanner.ollamaPath else { return L("Comando ollama non trovato.") }
             let result = DockerModel.run(ollama, ["rm", name])
             if result.status == 0 { return nil }
             let output = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
             if output.localizedCaseInsensitiveContains("connect") {
-                return "Il server di Ollama non è in esecuzione: apri l'app Ollama e riprova.\n\(output)"
+                return L("Il server di Ollama non è in esecuzione: apri l'app Ollama e riprova.\n\(output)")
             }
             return output
         }

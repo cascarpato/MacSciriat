@@ -7,6 +7,7 @@
 **Scopri cosa occupa il tuo Mac e libera spazio in sicurezza.**
 
 App nativa per macOS, scritta in SwiftUI: veloce, leggera e senza dipendenze.
+Disponibile in 🇮🇹 italiano e 🇬🇧 inglese.
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Swift 5.9](https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&logoColor=white)
@@ -122,6 +123,7 @@ Per lo sviluppo:
 ```sh
 swift build && swift run       # avvia l'app
 swift test                     # esegue i test
+./scripts/check-localization.sh  # verifica che ogni testo abbia la traduzione inglese
 ```
 
 <details>
@@ -141,6 +143,14 @@ open build/MacSciriat.app --args -scanPath ~/Progetti
 | `-windowSize <L>x<A>` | Imposta la dimensione della finestra |
 
 </details>
+
+## 🌍 Lingue
+
+L'app usa la lingua del sistema: italiano oppure inglese. Per sceglierne una solo per MacSciriat apri
+*Impostazioni di Sistema → Generali → Lingua e Zona → Applicazioni*.
+
+I testi sono scritti in italiano nel codice; la traduzione inglese è in `Resources/en.lproj/Localizable.strings`.
+Le traduzioni vengono incluse da `./build-app.sh`: con `swift run` l'app è sempre in italiano.
 
 ## 🛡️ Sicurezza prima di tutto
 

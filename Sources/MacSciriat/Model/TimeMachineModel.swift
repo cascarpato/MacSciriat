@@ -28,10 +28,10 @@ struct APFSSnapshot: Identifiable, Sendable {
 
     var kindLabel: String {
         switch kind {
-        case .timeMachine: "Snapshot locale di Time Machine"
-        case .osUpdate: "Snapshot dell'aggiornamento di macOS"
-        case .thirdParty(let app): "Snapshot di \(app)"
-        case .other: "Snapshot APFS"
+        case .timeMachine: L("Snapshot locale di Time Machine")
+        case .osUpdate: L("Snapshot dell'aggiornamento di macOS")
+        case .thirdParty(let app): L("Snapshot di \(app)")
+        case .other: L("Snapshot APFS")
         }
     }
 
@@ -148,8 +148,8 @@ final class TimeMachineModel: ObservableObject {
         guard let plist = Shell.plist("/usr/bin/tmutil", ["destinationinfo", "-X"]),
               let list = plist["Destinations"] as? [[String: Any]], !list.isEmpty else { return ([], false) }
         let items: [BackupItem] = list.map { d in
-            let name = d["Name"] as? String ?? "Disco di backup"
-            let kind = (d["Kind"] as? String) == "Network" ? "di rete" : "locale"
+            let name = d["Name"] as? String ?? L("Disco di backup")
+            let network = (d["Kind"] as? String) == "Network"
             let mount = d["MountPoint"] as? String
             var used: Int64?
             if let mount {
@@ -161,7 +161,8 @@ final class TimeMachineModel: ObservableObject {
             }
             return BackupItem(
                 id: "dest:" + (d["ID"] as? String ?? name), title: name,
-                detail: mount.map { "Destinazione \(kind) · montata in \($0)" } ?? "Destinazione \(kind) · non collegata",
+                detail: mount.map { network ? L("Destinazione di rete · montata in \($0)") : L("Destinazione locale · montata in \($0)") }
+                    ?? (network ? L("Destinazione di rete · non collegata") : L("Destinazione locale · non collegata")),
                 url: URL(fileURLWithPath: mount ?? "/Volumes"), size: used, date: nil, canTrash: false)
         }
         return (items, true)
@@ -177,9 +178,9 @@ final class TimeMachineModel: ObservableObject {
             for item in items {
                 let name = item.lastPathComponent
                 let kind: String
-                if name == "Backups.backupdb" { kind = "Backup Time Machine (formato HFS+)" }
-                else if item.pathExtension == "backupbundle" { kind = "Immagine di backup Time Machine" }
-                else if item.pathExtension == "sparsebundle" { kind = "Immagine disco (spesso backup Time Machine di rete)" }
+                if name == "Backups.backupdb" { kind = L("Backup Time Machine (formato HFS+)") }
+                else if item.pathExtension == "backupbundle" { kind = L("Immagine di backup Time Machine") }
+                else if item.pathExtension == "sparsebundle" { kind = L("Immagine disco (spesso backup Time Machine di rete)") }
                 else { continue }
                 result.append(BackupItem(
                     id: "bundle:" + item.path, title: "\(volume.lastPathComponent) › \(name)", detail: kind,
@@ -214,7 +215,7 @@ final class TimeMachineModel: ObservableObject {
     // MARK: - Azioni
 
     func delete(_ snapshot: APFSSnapshot) {
-        perform("Eliminazione di «\(snapshot.name)»") {
+        perform(L("Eliminazione di «\(snapshot.name)»")) {
             if let date = snapshot.timeMachineDateString {
                 return Self.runWithAdminFallback("/usr/bin/tmutil", ["deletelocalsnapshots", date])
             }
@@ -224,20 +225,20 @@ final class TimeMachineModel: ObservableObject {
     }
 
     func deleteAllTimeMachineSnapshots() {
-        perform("Eliminazione degli snapshot locali di Time Machine") {
+        perform(L("Eliminazione degli snapshot locali di Time Machine")) {
             Self.runWithAdminFallback("/usr/bin/tmutil", ["deletelocalsnapshots", "/"])
         }
     }
 
     /// Chiede a macOS di liberare quanto più spazio possibile dagli snapshot eliminabili.
     func thinSnapshots() {
-        perform("Riduzione degli snapshot") {
+        perform(L("Riduzione degli snapshot")) {
             Self.runWithAdminFallback("/usr/bin/tmutil", ["thinlocalsnapshots", "/", "999999999999", "4"])
         }
     }
 
     func trash(_ item: BackupItem) {
-        perform("Spostamento nel Cestino di «\(item.title)»") {
+        perform(L("Spostamento nel Cestino di «\(item.title)»")) {
             do {
                 try FileManager.default.trashItem(at: item.url, resultingItemURL: nil)
                 return (0, "")
@@ -259,11 +260,11 @@ final class TimeMachineModel: ObservableObject {
         busy = false
         let output = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
         if result.status == 0 {
-            message = "\(title): completata." + (output.isEmpty ? "" : "\n\n\(output)")
+            message = L("\(title): completata.") + (output.isEmpty ? "" : "\n\n\(output)")
         } else if output.contains("-128") {
-            message = "\(title): annullata."
+            message = L("\(title): annullata.")
         } else {
-            message = "\(title) non riuscita:\n\(output)"
+            message = L("\(title) non riuscita:\n\(output)")
         }
         refresh()
     }

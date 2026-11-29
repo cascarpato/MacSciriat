@@ -153,7 +153,7 @@ struct DockerView: View {
             Button("Annulla", role: .cancel) { pendingImageRemoval = [] }
         } message: {
             Text(pendingImageRemoval.map(\.displayName).joined(separator: "\n")
-                 + "\n\nSe ti serviranno di nuovo dovrai riscaricarle o ricompilarle.")
+                 + "\n\n" + L("Se ti serviranno di nuovo dovrai riscaricarle o ricompilarle."))
         }
         .onChange(of: docker.images.map(\.id)) { _, ids in
             let removable = Set(docker.images.filter { !$0.isInUse }.map(\.id))
@@ -182,8 +182,7 @@ struct DockerView: View {
 
     private var imagesHeader: some View {
         HStack {
-            Text("Immagini (\(docker.images.count)) · \(unusedImages.count) non usate · "
-                 + "\(formatBytes(unusedImages.reduce(0) { $0 + $1.reclaimableBytes })) recuperabili")
+            Text("Immagini (\(docker.images.count)) · \(unusedImages.count) non usate · \(formatBytes(unusedImages.reduce(0) { $0 + $1.reclaimableBytes })) recuperabili")
             Spacer()
             Button("Seleziona non usate") { selectedImages = Set(unusedImages.map(\.id)) }
                 .disabled(unusedImages.isEmpty)
@@ -198,9 +197,9 @@ struct DockerView: View {
     private var imageRemovalTitle: String {
         let total = formatBytes(pendingImageRemoval.reduce(0) { $0 + $1.reclaimableBytes })
         if pendingImageRemoval.count == 1, let img = pendingImageRemoval.first {
-            return "Eliminare l'immagine «\(img.displayName)» (\(total))?"
+            return L("Eliminare l'immagine «\(img.displayName)» (\(total))?")
         }
-        return "Eliminare \(pendingImageRemoval.count) immagini (\(total))?"
+        return L("Eliminare \(pendingImageRemoval.count) immagini (\(total))?")
     }
 
     private func pruneKind(for type: String) -> [DockerPrune] {
@@ -249,10 +248,10 @@ private struct UsageRow: View {
 
     private var title: String {
         switch row.type {
-        case "Images": "Immagini"
-        case "Containers": "Container"
-        case "Local Volumes": "Volumi"
-        case "Build Cache": "Cache di build"
+        case "Images": L("Immagini")
+        case "Containers": L("Container")
+        case "Local Volumes": L("Volumi")
+        case "Build Cache": L("Cache di build")
         default: row.type
         }
     }
@@ -303,7 +302,7 @@ private struct ImageRow: View {
 
     @ViewBuilder private var statusBadge: some View {
         if image.isInUse {
-            let names = image.usedBy.isEmpty ? "\(image.containerCount) container" : image.usedBy.joined(separator: ", ")
+            let names = image.usedBy.isEmpty ? L("\(image.containerCount) container") : image.usedBy.joined(separator: ", ")
             Label("In uso: \(names)", systemImage: "checkmark.circle.fill")
                 .font(.caption).foregroundStyle(.green).lineLimit(1)
         } else if image.isDangling {

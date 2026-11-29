@@ -50,7 +50,7 @@ struct TreemapView: View {
         }
         if rest > 0 {
             let others = folder.children.count - maxTiles
-            tiles.append(Tile(id: -1, node: nil, rect: rects[visible.count], label: "Altri \(others) elementi",
+            tiles.append(Tile(id: -1, node: nil, rect: rects[visible.count], label: L("Altri \(others) elementi"),
                               sizeText: formatBytes(rest), color: .gray))
         }
         return tiles

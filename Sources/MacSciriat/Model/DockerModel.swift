@@ -93,12 +93,12 @@ enum DockerPrune: String, Identifiable, CaseIterable {
 
     var title: String {
         switch self {
-        case .containers: "Container fermi"
-        case .danglingImages: "Immagini orfane (<none>)"
-        case .allUnusedImages: "Tutte le immagini non usate"
-        case .buildCache: "Cache di build"
-        case .volumes: "Volumi non usati"
-        case .everything: "Pulizia completa"
+        case .containers: L("Container fermi")
+        case .danglingImages: L("Immagini orfane (<none>)")
+        case .allUnusedImages: L("Tutte le immagini non usate")
+        case .buildCache: L("Cache di build")
+        case .volumes: L("Volumi non usati")
+        case .everything: L("Pulizia completa")
         }
     }
 
@@ -116,17 +116,17 @@ enum DockerPrune: String, Identifiable, CaseIterable {
     var warning: String {
         switch self {
         case .containers:
-            "Verranno eliminati tutti i container fermi, inclusi i dati scritti al loro interno."
+            L("Verranno eliminati tutti i container fermi, inclusi i dati scritti al loro interno.")
         case .danglingImages:
-            "Verranno eliminate le immagini senza tag non usate da alcun container. Operazione sicura."
+            L("Verranno eliminate le immagini senza tag non usate da alcun container. Operazione sicura.")
         case .allUnusedImages:
-            "Verranno eliminate tutte le immagini non usate da un container: dovrai riscaricarle o ricompilarle."
+            L("Verranno eliminate tutte le immagini non usate da un container: dovrai riscaricarle o ricompilarle.")
         case .buildCache:
-            "Verrà eliminata tutta la cache di build: le prossime build saranno più lente."
+            L("Verrà eliminata tutta la cache di build: le prossime build saranno più lente.")
         case .volumes:
-            "ATTENZIONE: verranno eliminati tutti i volumi non collegati a un container, compresi i dati dei database. Operazione irreversibile."
+            L("ATTENZIONE: verranno eliminati tutti i volumi non collegati a un container, compresi i dati dei database. Operazione irreversibile.")
         case .everything:
-            "Elimina container fermi, reti inutilizzate, immagini non usate e cache di build. I volumi NON vengono toccati."
+            L("Elimina container fermi, reti inutilizzate, immagini non usate e cache di build. I volumi NON vengono toccati.")
         }
     }
 
@@ -230,9 +230,9 @@ final class DockerModel: ObservableObject {
                 .split(separator: "\n")
                 .last { $0.localizedCaseInsensitiveContains("reclaimed") }
                 .map { String($0).replacingOccurrences(of: "Total reclaimed space:", with: "").trimmingCharacters(in: .whitespaces) }
-            message = "«\(kind.title)» completato. Spazio recuperato: \(reclaimed ?? "0B")."
+            message = L("«\(kind.title)» completato. Spazio recuperato: \(reclaimed ?? "0B").")
         } else {
-            message = "Errore durante «\(kind.title)»:\n\(result.output)"
+            message = L("Errore durante «\(kind.title)»:\n\(result.output)")
         }
         refresh()
         onDone()
@@ -278,9 +278,9 @@ final class DockerModel: ObservableObject {
     private func finishRemoval(removed: Int, freed: Int64, failures: [String],
                                onDone: @MainActor @Sendable () -> Void) {
         isRemovingImages = false
-        var text = "Immagini eliminate: \(removed) · circa \(formatBytes(freed)) liberati."
+        var text = L("Immagini eliminate: \(removed) · circa \(formatBytes(freed)) liberati.")
         if !failures.isEmpty {
-            text += "\n\nNon eliminate:\n" + failures.joined(separator: "\n")
+            text += L("\n\nNon eliminate:\n") + failures.joined(separator: "\n")
         }
         message = text
         refresh()
@@ -291,7 +291,7 @@ final class DockerModel: ObservableObject {
         let url = URL(fileURLWithPath: "/Applications/Docker.app")
         NSWorkspace.shared.openApplication(at: url, configuration: .init()) { [weak self] _, error in
             guard let error else { return }
-            let text = "Impossibile avviare Docker Desktop: \(error.localizedDescription)"
+            let text = L("Impossibile avviare Docker Desktop: \(error.localizedDescription)")
             Task { @MainActor in self?.message = text }
         }
         // Il demone impiega qualche secondo: ricontrolla periodicamente.

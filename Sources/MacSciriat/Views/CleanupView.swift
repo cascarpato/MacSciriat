@@ -141,18 +141,18 @@ struct CleanupView: View {
     private var dialogMessage: String {
         guard let c = pending else { return "" }
         if c.action == .emptyTrash {
-            return "Gli elementi nel Cestino verranno eliminati definitivamente. L'operazione non è reversibile."
+            return L("Gli elementi nel Cestino verranno eliminati definitivamente. L'operazione non è reversibile.")
         }
         if let command = c.command {
-            return "Se «\(command[0])» è installato verrà eseguito «\(command.joined(separator: " "))», che elimina definitivamente. Altrimenti il contenuto di «\(c.url.path)» verrà spostato nel Cestino."
+            return L("Se «\(command[0])» è installato verrà eseguito «\(command.joined(separator: " "))», che elimina definitivamente. Altrimenti il contenuto di «\(c.url.path)» verrà spostato nel Cestino.")
         }
-        return "Il contenuto di «\(c.url.path)» verrà spostato nel Cestino."
+        return L("Il contenuto di «\(c.url.path)» verrà spostato nel Cestino.")
     }
 
     private var dialogTitle: String {
         guard let c = pending else { return "" }
         let size = (cleanup.sizes[c.id] ?? nil).map(formatBytes) ?? "?"
-        return c.action == .emptyTrash ? "Svuotare il Cestino (\(size))?" : "Pulire «\(c.title)» (\(size))?"
+        return c.action == .emptyTrash ? L("Svuotare il Cestino (\(size))?") : L("Pulire «\(c.title)» (\(size))?")
     }
 }
 
@@ -279,7 +279,7 @@ private struct BrowserRow: View {
         let top = browser.targets.sorted { $0.size > $1.size }
         let shown = top.prefix(3).filter { $0.size > 0 }.map { "\(label(for: $0.url)) \(formatBytes($0.size))" }
         let rest = top.count - shown.count
-        return (shown + (rest > 0 ? ["altre \(rest) cartelle"] : [])).joined(separator: " · ")
+        return (shown + (rest > 0 ? [L("altre \(rest) cartelle")] : [])).joined(separator: " · ")
     }
 
     private func label(for url: URL) -> String {

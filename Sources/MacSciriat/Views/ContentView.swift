@@ -121,9 +121,9 @@ struct TrashConfirmation: ViewModifier {
     private var title: String {
         let total = formatBytes(pending.reduce(0) { $0 + $1.size })
         if pending.count == 1, let n = pending.first {
-            return "Spostare «\(n.name)» (\(total)) nel Cestino?"
+            return L("Spostare «\(n.name)» (\(total)) nel Cestino?")
         }
-        return "Spostare \(pending.count) elementi (\(total)) nel Cestino?"
+        return L("Spostare \(pending.count) elementi (\(total)) nel Cestino?")
     }
 }
 

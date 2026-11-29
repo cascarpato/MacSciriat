@@ -102,7 +102,7 @@ struct TimeMachineView: View {
                     Text(s.purgeable ? "Eliminabile" : "Non eliminabile")
                         .font(.caption)
                         .foregroundStyle(s.purgeable ? .green : .secondary)
-                    Button("Elimina", role: .destructive) { pending = .snapshot(s) }
+                    Button(L("Elimina"), role: .destructive) { pending = .snapshot(s) }
                         .disabled(!s.isDeletable || tm.busy)
                         .frame(width: 80)
                 }
@@ -162,30 +162,35 @@ struct TimeMachineView: View {
 
     private var dialogTitle: String {
         switch pending {
-        case .snapshot(let s): "Eliminare lo snapshot «\(s.timeMachineDateString ?? s.name)»?"
-        case .allSnapshots: "Eliminare tutti gli snapshot locali di Time Machine (\(tm.timeMachineSnapshots.count))?"
-        case .thin: "Far liberare a macOS lo spazio degli snapshot?"
-        case .trash(let b): "Spostare nel Cestino il backup di «\(b.title)»\(b.size.map { " (\(formatBytes($0)))" } ?? "")?"
+        case .snapshot(let s): L("Eliminare lo snapshot «\(s.timeMachineDateString ?? s.name)»?")
+        case .allSnapshots: L("Eliminare tutti gli snapshot locali di Time Machine (\(tm.timeMachineSnapshots.count))?")
+        case .thin: L("Far liberare a macOS lo spazio degli snapshot?")
+        case .trash(let b):
+            if let size = b.size {
+                L("Spostare nel Cestino il backup di «\(b.title)» (\(formatBytes(size)))?")
+            } else {
+                L("Spostare nel Cestino il backup di «\(b.title)»?")
+            }
         case nil: ""
         }
     }
 
     private var confirmLabel: String {
         switch pending {
-        case .thin: "Libera spazio"
-        case .trash: "Sposta nel Cestino"
-        default: "Elimina"
+        case .thin: L("Libera spazio")
+        case .trash: L("Sposta nel Cestino")
+        default: L("Elimina")
         }
     }
 
     private var dialogMessage: String {
         switch pending {
         case .snapshot, .allSnapshots:
-            "Non potrai più ripristinare file da questi snapshot. I backup sul disco di Time Machine non vengono toccati. Potrebbe essere richiesta la password di amministratore."
+            L("Non potrai più ripristinare file da questi snapshot. I backup sul disco di Time Machine non vengono toccati. Potrebbe essere richiesta la password di amministratore.")
         case .thin:
-            "macOS elimina gli snapshot più vecchi fino a liberare quanto più spazio possibile (tmutil thinlocalsnapshots)."
+            L("macOS elimina gli snapshot più vecchi fino a liberare quanto più spazio possibile (tmutil thinlocalsnapshots).")
         case .trash:
-            "Non potrai più ripristinare il dispositivo da questo backup finché resta nel Cestino o dopo averlo svuotato."
+            L("Non potrai più ripristinare il dispositivo da questo backup finché resta nel Cestino o dopo averlo svuotato.")
         case nil:
             ""
         }
@@ -223,7 +228,7 @@ private struct BackupRow: View {
             Text(item.size.map(formatBytes) ?? "—").fontWeight(.semibold).monospacedDigit()
                 .frame(width: 90, alignment: .trailing)
             if let onTrash {
-                Button("Elimina", role: .destructive, action: onTrash).frame(width: 80)
+                Button(L("Elimina"), role: .destructive, action: onTrash).frame(width: 80)
             } else {
                 Button("Mostra") { NSWorkspace.shared.activateFileViewerSelecting([item.url]) }.frame(width: 80)
             }
