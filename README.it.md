@@ -60,6 +60,9 @@ Tutti i file da 50 MB in su trovati nella scansione, sempre allineati con il dis
 ### 🐳 Docker
 Spazio occupato da immagini, container, volumi e build cache. Elimina le immagini non usate o lancia `docker … prune` mirati.
 
+### 🍺 Homebrew
+Ogni formula e cask installato con lo spazio reale, chi lo usa e se c'è un aggiornamento. Pulisci versioni vecchie e download in cache (`brew cleanup`), rimuovi le dipendenze non più necessarie (`brew autoremove`) o disinstalla i pacchetti.
+
 ### 🤖 Modelli LLM
 Ollama (spazio reale con i layer condivisi e i blob orfani), Hugging Face, LM Studio, GPT4All, Jan, Docker Model Runner, cache di whisper, llama.cpp, torch e MLX, file `.gguf` e `.safetensors` sparsi.
 
@@ -140,7 +143,7 @@ open build/MacSciriat.app --args -scanPath ~/Progetti
 
 | Opzione | Effetto |
 |---|---|
-| `-section <nome>` | Apre direttamente una sezione: `browser`, `largeFiles`, `cleanup`, `docker`, `llm`, `simulators`, `timeMachine` |
+| `-section <nome>` | Apre direttamente una sezione: `browser`, `largeFiles`, `cleanup`, `docker`, `homebrew`, `llm`, `simulators`, `timeMachine` |
 | `-scanPath <cartella>` | Avvia subito la scansione della cartella indicata |
 | `-windowSize <L>x<A>` | Imposta la dimensione della finestra |
 

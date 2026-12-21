@@ -60,6 +60,9 @@ Every file of 50 MB or more found by the scan, always in sync with the disk: del
 ### 🐳 Docker
 Space used by images, containers, volumes and build cache. Delete unused images or run targeted `docker … prune` commands.
 
+### 🍺 Homebrew
+Every installed formula and cask with its real size, who depends on it and whether an update is available. Clean up old versions and cached downloads (`brew cleanup`), remove dependencies no longer needed (`brew autoremove`) or uninstall packages.
+
 ### 🤖 LLM Models
 Ollama (real disk usage with shared layers and orphaned blobs), Hugging Face, LM Studio, GPT4All, Jan, Docker Model Runner, whisper, llama.cpp, torch and MLX caches, and stray `.gguf` and `.safetensors` files.
 
@@ -140,7 +143,7 @@ open build/MacSciriat.app --args -scanPath ~/Projects
 
 | Option | Effect |
 |---|---|
-| `-section <name>` | Opens a section directly: `browser`, `largeFiles`, `cleanup`, `docker`, `llm`, `simulators`, `timeMachine` |
+| `-section <name>` | Opens a section directly: `browser`, `largeFiles`, `cleanup`, `docker`, `homebrew`, `llm`, `simulators`, `timeMachine` |
 | `-scanPath <folder>` | Starts scanning the given folder right away |
 | `-windowSize <W>x<H>` | Sets the window size |
 

@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum SidebarItem: String, Hashable {
-    case browser, largeFiles, cleanup, docker, llm, simulators, timeMachine
+    case browser, largeFiles, cleanup, docker, homebrew, llm, simulators, timeMachine
 
     /// Sezione iniziale da riga di comando, es. `open MacSciriat.app --args -section docker`.
     static var launchSelection: SidebarItem {
@@ -26,6 +26,7 @@ struct ContentView: View {
                 Section("Libera spazio") {
                     Label("Pulizia guidata", systemImage: "sparkles").tag(SidebarItem.cleanup)
                     Label("Docker", systemImage: "shippingbox").tag(SidebarItem.docker)
+                    Label("Homebrew", systemImage: "mug").tag(SidebarItem.homebrew)
                     Label("Modelli LLM", systemImage: "brain").tag(SidebarItem.llm)
                     Label("Simulatori Xcode", systemImage: "ipad.and.iphone").tag(SidebarItem.simulators)
                     Label("Time Machine", systemImage: "clock.arrow.circlepath").tag(SidebarItem.timeMachine)
@@ -38,6 +39,7 @@ struct ContentView: View {
             case .largeFiles: LargeFilesView()
             case .cleanup: CleanupView()
             case .docker: DockerView()
+            case .homebrew: HomebrewView()
             case .llm: LLMView()
             case .simulators: SimulatorsView()
             case .timeMachine: TimeMachineView()
