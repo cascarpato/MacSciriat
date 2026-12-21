@@ -20,7 +20,7 @@ Available in 🇬🇧 English and 🇮🇹 Italian.
 
 <br>
 
-<img src="docs/screenshots/en/explore.png" alt="Explore: treemap and folder table" width="900">
+<img src="docs/demo.gif" alt="MacSciriat demo: treemap, Guided Cleanup, Homebrew, LLM models, Docker and Xcode simulators" width="900">
 
 </div>
 
