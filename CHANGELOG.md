@@ -11,7 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   - Each formula shows which formulae use it, whether an update is available, whether it is pinned and how many versions are installed.
   - Filters for formulae installed by you or as dependencies, plus package search.
   - Reclaimable space: old versions and cached downloads (`brew cleanup --prune=all`) and dependencies no longer needed (`brew autoremove`).
-  - Uninstall formulae and casks. A formula still needed by others can't be uninstalled.
+  - Uninstall formulae and casks. A formula still needed by others can't be uninstalled, and hovering the button explains why.
 - `-section homebrew` launch option.
 
 ## [1.1] - 2026-11-29

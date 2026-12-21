@@ -393,10 +393,14 @@
 "Rimuovi…" = "Remove…";
 "Sono formule installate solo come dipendenze di pacchetti che non ci sono più. Vengono disinstallate definitivamente con «brew autoremove»." = "These formulae were installed only as dependencies of packages that are gone. They are uninstalled permanently with “brew autoremove”.";
 "Tutte" = "All";
-"Usata da: %@" = "Used by: %@";
 "Versioni vecchie e download" = "Old versions and downloads";
 "aggiornabile" = "update available";
 "bloccata" = "pinned";
 "non necessaria" = "not needed";
 "usata da %@" = "used by %@";
 "usata da %lld formule" = "used by %lld formulae";
+"Attendi la fine dell'operazione in corso." = "Wait for the current operation to finish.";
+"%@ e altre %lld" = "%@ and %lld more";
+"Non si può disinstallare: è usata da %@. Disinstalla prima quella formula." = "Can't be uninstalled: %@ uses it. Uninstall that formula first.";
+"Non si può disinstallare: è usata da %lld formule (%@). Disinstalla prima quelle formule." = "Can't be uninstalled: %lld formulae use it (%@). Uninstall those formulae first.";
+"Niente da pulire: nessuna versione vecchia né download in cache." = "Nothing to clean up: no old versions or cached downloads.";

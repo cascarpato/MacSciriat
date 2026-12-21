@@ -166,7 +166,8 @@ struct HomebrewView: View {
                     Image(systemName: "sparkles").frame(width: 24).foregroundStyle(.tint)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Versioni vecchie e download").font(.body.bold())
-                        Text("\(plan.oldVersions.count) versioni vecchie \(formatBytes(plan.oldVersionsSize)) · download in cache \(formatBytes(plan.downloadsSize)) · altro \(formatBytes(plan.otherSize))")
+                        Text(plan.isEmpty ? L("Niente da pulire: nessuna versione vecchia né download in cache.")
+                             : L("\(plan.oldVersions.count) versioni vecchie \(formatBytes(plan.oldVersionsSize)) · download in cache \(formatBytes(plan.downloadsSize)) · altro \(formatBytes(plan.otherSize))"))
                             .font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -280,12 +281,22 @@ private struct FormulaRow: View {
             Spacer()
             Text(formatBytes(formula.sizeBytes)).fontWeight(.semibold).monospacedDigit()
                 .frame(width: 90, alignment: .trailing)
-            Button(L("Disinstalla"), role: .destructive, action: onUninstall)
-                .disabled(!formula.dependents.isEmpty || busy)
-                .help(formula.dependents.isEmpty ? "" : L("Usata da: \(formula.dependents.joined(separator: ", "))"))
-                .frame(width: 110)
+            UninstallButton(disabledReason: disabledReason, action: onUninstall)
         }
         .padding(.vertical, 2)
+    }
+
+    private var disabledReason: String? {
+        let deps = formula.dependents
+        if !deps.isEmpty {
+            // Alcune librerie sono usate da decine di formule: se ne elencano le prime.
+            let shown = deps.prefix(8).joined(separator: ", ")
+            let list = deps.count > 8 ? L("\(shown) e altre \(deps.count - 8)") : shown
+            return deps.count == 1
+                ? L("Non si può disinstallare: è usata da \(list). Disinstalla prima quella formula.")
+                : L("Non si può disinstallare: è usata da \(deps.count) formule (\(list)). Disinstalla prima quelle formule.")
+        }
+        return busy ? UninstallButton.busyReason : nil
     }
 
     private var caption: String {
@@ -316,9 +327,7 @@ private struct CaskRow: View {
             Spacer()
             Text(formatBytes(cask.sizeBytes)).fontWeight(.semibold).monospacedDigit()
                 .frame(width: 90, alignment: .trailing)
-            Button(L("Disinstalla"), role: .destructive, action: onUninstall)
-                .disabled(busy)
-                .frame(width: 110)
+            UninstallButton(disabledReason: busy ? UninstallButton.busyReason : nil, action: onUninstall)
         }
         .padding(.vertical, 2)
     }
@@ -329,6 +338,26 @@ private struct CaskRow: View {
         } else {
             Image(systemName: "shippingbox").foregroundStyle(.tint)
         }
+    }
+}
+
+/// Pulsante Disinstalla che, quando è disattivato, spiega il motivo al passaggio del mouse.
+private struct UninstallButton: View {
+    static var busyReason: String { L("Attendi la fine dell'operazione in corso.") }
+
+    let disabledReason: String?
+    let action: () -> Void
+
+    var body: some View {
+        Button(L("Disinstalla"), role: .destructive, action: action)
+            .disabled(disabledReason != nil)
+            // I controlli disattivati non mostrano il suggerimento: lo porta un livello trasparente sopra.
+            .overlay {
+                if let reason = disabledReason {
+                    Color.clear.contentShape(Rectangle()).help(reason)
+                }
+            }
+            .frame(width: 110)
     }
 }
 

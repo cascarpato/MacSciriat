@@ -99,6 +99,9 @@ Snapshot APFS locali (eliminazione o `thinlocalsnapshots`), destinazioni e immag
 <td align="center"><img src="docs/screenshots/file-grandi.png" alt="File più grandi"><br><sub><b>File più grandi</b></sub></td>
 <td align="center"><img src="docs/screenshots/time-machine.png" alt="Time Machine e backup"><br><sub><b>Time Machine e backup</b></sub></td>
 </tr>
+<tr>
+<td align="center" colspan="2"><img src="docs/screenshots/homebrew.png" alt="Homebrew" width="50%"><br><sub><b>Homebrew</b></sub></td>
+</tr>
 </table>
 
 ## 🚀 Installazione

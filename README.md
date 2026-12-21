@@ -99,6 +99,9 @@ Local APFS snapshots (delete them or run `thinlocalsnapshots`), backup destinati
 <td align="center"><img src="docs/screenshots/en/largest-files.png" alt="Largest Files"><br><sub><b>Largest Files</b></sub></td>
 <td align="center"><img src="docs/screenshots/en/time-machine.png" alt="Time Machine & Backups"><br><sub><b>Time Machine & Backups</b></sub></td>
 </tr>
+<tr>
+<td align="center" colspan="2"><img src="docs/screenshots/en/homebrew.png" alt="Homebrew" width="50%"><br><sub><b>Homebrew</b></sub></td>
+</tr>
 </table>
 
 ## 🚀 Installation
